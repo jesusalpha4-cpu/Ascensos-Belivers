@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCENSOS BELIVERS | Plataforma Competitiva Free Fire LATAM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Rajdhani & Inter para estética Esports -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gamer: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        belivers: {
+                            dark: '#070b14',
+                            card: '#0f1624',
+                            cardHover: '#151f33',
+                            border: '#1e293b',
+                            green: '#00ff66',
+                            greenDark: '#059669',
+                            blue: '#0088ff',
+                            blueDark: '#1d4ed8',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px rgba(0, 255, 102, 0.2), 0 0 20px rgba(0, 136, 255, 0.2)' },
+                            '100%': { boxShadow: '0 0 20px rgba(0, 255, 102, 0.5), 0 0 30px rgba(0, 136, 255, 0.4)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070b14;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 255, 102, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(0, 136, 255, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(15, 23, 42, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.3) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Personalización de Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ff66;
+        }
+
+        .belivers-gradient-text {
+            background: linear-gradient(90deg, #00ff66 0%, #0088ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .belivers-gradient-bg {
+            background: linear-gradient(135deg, #00ff66 0%, #0088ff 100%);
+        }
+
+        .belivers-border-glow {
+            position: relative;
+        }
+        .belivers-border-glow::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 255, 102, 0.5), rgba(0, 136, 255, 0.5));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-belivers-green selection:text-belivers-dark">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="sticky top-0 z-40 bg-belivers-dark/90 backdrop-blur-md border-b border-belivers-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Personalizado BELIVERS -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('cupos')">
+                    <div class="w-12 h-12 rounded-xl bg-belivers-card border border-belivers-border flex items-center justify-center p-1 shadow-lg shadow-belivers-green/10">
+                        <!-- SVG Emblema B con Corona Verde Neón y Azul Eléctrico -->
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="beliversGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00ff66" />
+                                    <stop offset="50%" stop-color="#00d4aa" />
+                                    <stop offset="100%" stop-color="#0088ff" />
+                                </linearGradient>
+                                <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#00ff66" />
+                                    <stop offset="100%" stop-color="#0088ff" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Aro exterior dinámico -->
+                            <path d="M 60 8 A 52 52 0 1 0 112 60" fill="none" stroke="url(#beliversGrad)" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M 60 112 A 52 52 0 1 0 8 60" fill="none" stroke="#0088ff" stroke-width="2.5" stroke-dasharray="18 8" stroke-linecap="round"/>
+                            <!-- Corona Superior -->
+                            <path d="M36 36 L30 22 L46 30 L60 14 L74 30 L90 22 L84 36 Z" fill="url(#crownGrad)" stroke="#070b14" stroke-width="1.5"/>
+                            <!-- Letra B Estilizada Esports -->
+                            <path d="M34 42 H72 C84 42 90 48 88 57 C86 63 81 66 75 67 C84 69 90 75 88 85 C86 95 77 100 63 100 H28 L35 84 H62 C68 84 71 82 72 78 C73 74 69 72 63 72 H40 L45 58 H65 C70 58 73 56 73 53 C73 50 70 48 64 48 H31 Z" fill="url(#beliversGrad)" stroke="#070b14" stroke-width="1.5"/>
+                            <!-- Destello central -->
+                            <polygon points="22,82 98,46 88,56 32,84" fill="#ffffff" opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-gamer font-extrabold text-2xl tracking-wider text-white">ASCENSOS <span class="belivers-gradient-text">BELIVERS</span></span>
+                        </div>
+                        <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-belivers-blue/20 text-belivers-blue border border-belivers-blue/30">
+                            FREE FIRE LATAM
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-1 bg-belivers-card/80 p-1.5 rounded-xl border border-belivers-border">
+                    <button onclick="switchTab('cupos')" id="nav-cupos" class="nav-btn active px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-belivers-green/15 text-belivers-green border border-belivers-green/30">
+                        <i class="fa-solid fa-fire mr-1.5"></i>Cupos / Jornadas
+                    </button>
+                    <button onclick="switchTab('equipos')" id="nav-equipos" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-users mr-1.5"></i>Equipos Inscritos
+                    </button>
+                    <button onclick="switchTab('ranking')" id="nav-ranking" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-trophy mr-1.5"></i>Ranking Semanal
+                    </button>
+                    <button onclick="openModal('modal-reglamento')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-book mr-1.5"></i>Reglamento
+                    </button>
+                </nav>
+
+                <!-- Botones de Acción Derecha -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openRegistroModal()" class="belivers-gradient-bg hover:opacity-95 text-belivers-dark font-gamer font-extrabold text-base px-4 py-2.5 rounded-xl shadow-lg shadow-belivers-green/20 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Registrar Equipo</span>
+                        <span class="sm:hidden">Anotar</span>
+                    </button>
+
+                    <button onclick="toggleAdminMode()" id="btn-admin-toggle" title="Panel de Administración" class="p-2.5 rounded-xl bg-belivers-card hover:bg-belivers-cardHover border border-belivers-border text-slate-400 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-belivers-card border border-belivers-border text-slate-300">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-belivers-card border-b border-belivers-border px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchTab('cupos'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-belivers-green bg-belivers-green/10">
+                <i class="fa-solid fa-fire mr-2"></i>Cupos / Jornadas
+            </button>
+            <button onclick="switchTab('equipos'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800">
+                <i class="fa-solid fa-users mr-2"></i>Equipos Inscritos
+            </button>
+            <button onclick="switchTab('ranking'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800">
+                <i class="fa-solid fa-trophy mr-2"></i>Ranking Semanal
+            </button>
+            <button onclick="openModal('modal-reglamento'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800">
+                <i class="fa-solid fa-book mr-2"></i>Reglamento y Puntos
+            </button>
+        </div>
+    </header>
+
+    <!-- BANNER DE MODO ADMINISTRADOR (Oculto por defecto) -->
+    <div id="admin-bar" class="hidden bg-amber-500/15 border-b border-amber-500/40 px-4 py-2.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-amber-300 font-semibold">
+                <i class="fa-solid fa-crown text-amber-400"></i>
+                <span>MODO ADMINISTRADOR ACTIVO: Puedes abrir/cerrar salas, eliminar equipos o reiniciar datos.</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openModal('modal-nueva-sala')" class="px-3 py-1 rounded-lg bg-belivers-green text-belivers-dark font-bold hover:opacity-90">
+                    + Nueva Sala
+                </button>
+                <button onclick="resetDemoData()" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 border border-red-500/40 hover:bg-red-500/30">
+                    Restaurar Fábrica
+                </button>
+                <button onclick="logoutAdmin()" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+                    Salir Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- HERO BANNER PRINCIPAL -->
+        <section class="relative rounded-2xl overflow-hidden belivers-border-glow bg-belivers-card shadow-2xl">
+            <!-- Fondo decorativo estilo mapa táctico -->
+            <div class="absolute inset-0 bg-gradient-to-r from-belivers-green/15 via-belivers-dark/90 to-belivers-blue/20"></div>
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-belivers-blue/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-belivers-green/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 px-6 py-8 sm:py-12 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left max-w-2xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-belivers-green/10 border border-belivers-green/30 text-belivers-green text-xs font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-belivers-green animate-ping"></span>
+                        Temporada Competitiva 2026 • Salas Diarias
+                    </div>
+                    <h1 class="font-gamer font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-white leading-none">
+                        ASCENSOS <span class="belivers-gradient-text">BELIVERS</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base md:text-lg font-medium">
+                        La Próxima Jornada Empieza Aquí • Inscribe a tu Escuadra y Entrena con los Mejores equipos de la región.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <button onclick="openRegistroModal()" class="belivers-gradient-bg text-belivers-dark font-gamer font-extrabold text-lg px-6 py-3 rounded-xl shadow-lg shadow-belivers-green/25 hover:scale-105 transition-transform cursor-pointer">
+                            <i class="fa-solid fa-crosshairs mr-2"></i>APARTAR CUPO AHORA
+                        </button>
+                        <button onclick="openModal('modal-guia-github')" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-sm flex items-center gap-2 transition-all cursor-pointer">
+                            <i class="fa-brands fa-github text-lg"></i>¿Cómo subir a GitHub?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contador Regresivo en Vivo -->
+                <div class="w-full lg:w-auto bg-belivers-dark/80 backdrop-blur-md border border-belivers-border p-5 sm:p-6 rounded-2xl text-center min-w-[290px] shadow-xl">
+                    <p class="text-xs font-bold uppercase tracking-widest text-belivers-blue mb-2">
+                        <i class="fa-regular fa-clock mr-1"></i> Cierre de Inscripciones Próxima Sala
+                    </p>
+                    <div class="grid grid-cols-3 gap-2.5 font-gamer" id="countdown-timer">
+                        <div class="bg-belivers-card border border-belivers-border rounded-xl p-3">
+                            <span id="cd-hours" class="block text-3xl sm:text-4xl font-extrabold text-white">02</span>
+                            <span class="text-[11px] uppercase text-slate-400 font-sans">Horas</span>
+                        </div>
+                        <div class="bg-belivers-card border border-belivers-border rounded-xl p-3">
+                            <span id="cd-mins" class="block text-3xl sm:text-4xl font-extrabold text-belivers-green">45</span>
+                            <span class="text-[11px] uppercase text-slate-400 font-sans">Minutos</span>
+                        </div>
+                        <div class="bg-belivers-card border border-belivers-border rounded-xl p-3">
+                            <span id="cd-secs" class="block text-3xl sm:text-4xl font-extrabold text-belivers-blue">19</span>
+                            <span class="text-[11px] uppercase text-slate-400 font-sans">Segundos</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3">
+                        ID y Contraseña se envían 15 min antes por WhatsApp
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TARJETAS DE ESTADÍSTICAS EN TIEMPO REAL -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-belivers-card border border-belivers-border rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-belivers-green/10 border border-belivers-green/30 flex items-center justify-center text-belivers-green text-xl shrink-0">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Jornadas Disputadas</p>
+                    <p class="font-gamer font-extrabold text-2xl sm:text-3xl text-white">48</p>
+                </div>
+            </div>
+
+            <div class="bg-belivers-card border border-belivers-border rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-belivers-blue/10 border border-belivers-blue/30 flex items-center justify-center text-belivers-blue text-xl shrink-0">
+                    <i class="fa-solid fa-shield-cat"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Equipos Activos</p>
+                    <p id="stat-equipos-activos" class="font-gamer font-extrabold text-2xl sm:text-3xl text-white">340</p>
+                </div>
+            </div>
+
+            <div class="bg-belivers-card border border-belivers-border rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Cupos Libres Hoy</p>
+                    <p id="stat-cupos-libres" class="font-gamer font-extrabold text-2xl sm:text-3xl text-belivers-green">16</p>
+                </div>
+            </div>
+
+            <div class="bg-belivers-card border border-belivers-border rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl shrink-0">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Próximo Entreno</p>
+                    <p class="font-gamer font-extrabold text-xl sm:text-2xl text-white">Hoy 20:00 <span class="text-xs font-sans font-normal text-slate-400">GMT-5</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID PRINCIPAL: IZQUIERDA (CUPOS / EQUIPOS / RANKING) + DERECHA (SIDEBAR) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- COLUMNA PRINCIPAL (8 COLUMNAS EN DESKTOP) -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- VISTA 1: RESERVA TU CUPO — PRÓXIMAS JORNADAS -->
+                <div id="view-cupos" class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-belivers-card border border-belivers-border p-5 rounded-2xl">
+                        <div>
+                            <h2 class="font-gamer font-extrabold text-2xl text-white flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-belivers-green"></i>
+                                RESERVA TU CUPO — PRÓXIMAS JORNADAS
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-400">Selecciona una sala disponible y asegura el lugar de tu escuadra en los entrenamientos.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 self-start sm:self-center">
+                            <i class="fa-solid fa-globe text-belivers-blue"></i> Región: EEUU / SUR / NORTE
+                        </span>
+                    </div>
+
+                    <!-- Contenedor Dinámico de Salas / Jornadas -->
+                    <div id="jornadas-list" class="space-y-4">
+                        <!-- Se renderiza con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- VISTA 2: EQUIPOS INSCRITOS POR JORNADA -->
+                <div id="view-equipos" class="hidden space-y-5">
+                    <div class="bg-belivers-card border border-belivers-border p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-gamer font-extrabold text-2xl text-white flex items-center gap-2">
+                                <i class="fa-solid fa-users-line text-belivers-blue"></i>
+                                ESCUADRAS INSCRITAS Y ROSTERS
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-400">Consulta los equipos confirmados, sus tags y jugadores registrados.</p>
+                        </div>
+                        <select id="filter-jornada-equipos" onchange="renderEquiposView()" class="bg-belivers-dark border border-belivers-border text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-belivers-green">
+                            <option value="all">Todas las Jornadas</option>
+                        </select>
+                    </div>
+
+                    <div id="equipos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Se renderiza con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- VISTA 3: TABLA GENERAL DE RANKING SEMANAL -->
+                <div id="view-ranking" class="hidden space-y-5">
+                    <div class="bg-belivers-card border border-belivers-border p-5 rounded-2xl">
+                        <h2 class="font-gamer font-extrabold text-2xl text-white flex items-center gap-2">
+                            <i class="fa-solid fa-ranking-star text-amber-400"></i>
+                            TABLA GENERAL DE PUNTOS — LIGA BELIVERS
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Clasificación oficial basada en Booyahs y eliminaciones acumuladas de la semana.</p>
+                    </div>
+
+                    <div class="bg-belivers-card border border-belivers-border rounded-2xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-belivers-dark/90 border-b border-belivers-border text-xs uppercase text-slate-400 font-bold">
+                                        <th class="py-3.5 px-4">Pos</th>
+                                        <th class="py-3.5 px-4">Escuadra</th>
+                                        <th class="py-3.5 px-4 text-center">Salas</th>
+                                        <th class="py-3.5 px-4 text-center">Booyahs</th>
+                                        <th class="py-3.5 px-4 text-center">Kills</th>
+                                        <th class="py-3.5 px-4 text-right">Puntos Totales</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="full-ranking-body" class="divide-y divide-belivers-border/60 text-sm">
+                                    <!-- Renderizado con JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BARRA LATERAL DERECHA (4 COLUMNAS EN DESKTOP) -->
+            <aside class="lg:col-span-4 space-y-6">
+
+                <!-- TOP 5 RANKING SEMANAL -->
+                <div class="bg-belivers-card border border-belivers-border rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-gamer font-extrabold text-xl text-white flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-400"></i>
+                            TOP 5 RANKING SEMANAL
+                        </h3>
+                        <button onclick="switchTab('ranking')" class="text-xs font-semibold text-belivers-blue hover:underline cursor-pointer">
+                            Ver tabla
+                        </button>
+                    </div>
+
+                    <div id="sidebar-top5" class="space-y-2.5">
+                        <!-- Renderizado con JS -->
+                    </div>
+                </div>
+
+                <!-- ACCESOS DIRECTOS Y COMUNIDAD -->
+                <div class="bg-belivers-card border border-belivers-border rounded-2xl p-5 space-y-3">
+                    <h3 class="font-gamer font-extrabold text-lg text-white uppercase tracking-wide">
+                        Comunidad y Soporte
+                    </h3>
+
+                    <a href="https://chat.whatsapp.com" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-lg">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-white">Grupo de WhatsApp</p>
+                                <p class="text-[11px] text-emerald-300/80">Entrega de IDs y Pass de Salas</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70 group-hover:translate-x-0.5 transition-transform"></i>
+                    </a>
+
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 transition-all group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-lg">
+                                <i class="fa-brands fa-discord"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-white">Discord Oficial</p>
+                                <p class="text-[11px] text-indigo-300/80">Canales de voz y soporte</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70 group-hover:translate-x-0.5 transition-transform"></i>
+                    </a>
+
+                    <button onclick="openModal('modal-reglamento')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 transition-all text-left cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-belivers-blue/20 flex items-center justify-center text-belivers-blue text-lg">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-white">Reglamento y Puntuación</p>
+                                <p class="text-[11px] text-slate-400">Sistema oficial Free Fire Esports</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                    </button>
+                </div>
+
+                <!-- TARJETA INFORMATIVA PARA GITHUB PAGES -->
+                <div class="rounded-2xl p-5 bg-gradient-to-br from-belivers-card to-slate-900 border border-belivers-blue/30 space-y-2.5">
+                    <div class="flex items-center gap-2 text-belivers-blue font-bold text-xs uppercase tracking-wider">
+                        <i class="fa-brands fa-github text-base"></i> Lista para GitHub Pages
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Esta web funciona 100% sin servidor externo. Puedes subir este archivo como <code class="bg-slate-800 px-1.5 py-0.5 rounded text-belivers-green">index.html</code> a tu repositorio de GitHub y publicarla gratis.
+                    </p>
+                    <button onclick="openModal('modal-guia-github')" class="text-xs font-bold text-belivers-green hover:underline cursor-pointer">
+                        Ver pasos para publicarla en GitHub →
+                    </button>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-belivers-border bg-belivers-dark/95 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-gamer font-bold text-base text-white">ASCENSOS <span class="text-belivers-green">BELIVERS</span></span>
+                <span>• Plataforma de Entrenamientos Competitivos Free Fire</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openModal('modal-reglamento')" class="hover:text-white transition-colors">Reglamento</button>
+                <button onclick="openModal('modal-guia-github')" class="hover:text-white transition-colors">Guía GitHub</button>
+                <button onclick="toggleAdminMode()" class="hover:text-belivers-green transition-colors">Acceso Staff</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES INTERACTIVOS                                                  -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. MODAL DE REGISTRO DE EQUIPO ("APARTAR CUPO") -->
+    <div id="modal-registro" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-belivers-card border border-belivers-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <button onclick="closeModal('modal-registro')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-belivers-green">Inscripción Oficial de Escuadra</span>
+                <h3 class="font-gamer font-extrabold text-3xl text-white">APARTAR CUPO EN SALA</h3>
+                <p class="text-xs text-slate-400">Completa los datos de tu equipo y los IDs de Free Fire de los jugadores.</p>
+            </div>
+
+            <form id="form-registro-equipo" onsubmit="handleRegistroSubmit(event)" class="space-y-4">
+                <!-- Selección de Jornada -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">Seleccionar Jornada / Sala *</label>
+                    <select id="reg-jornada" required class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-belivers-green">
+                        <!-- Opciones llenadas por JS -->
+                    </select>
+                </div>
+
+                <!-- Datos del Equipo -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">Tag del Clan *</label>
+                        <input type="text" id="reg-tag" required maxlength="6" placeholder="Ej: BLV" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-4 py-2.5 text-sm text-white uppercase focus:outline-none focus:border-belivers-green">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">Nombre de la Escuadra *</label>
+                        <input type="text" id="reg-nombre" required maxlength="28" placeholder="Ej: BELIVERS ESPORTS" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-belivers-green">
+                    </div>
+                </div>
+
+                <!-- Contacto Capitán -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">WhatsApp del Capitán *</label>
+                        <input type="tel" id="reg-whatsapp" required placeholder="Ej: +52 55 1234 5678" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-belivers-green">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-300 mb-1.5">Discord (Opcional)</label>
+                        <input type="text" id="reg-discord" placeholder="Ej: capitan_blv#0001" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-belivers-green">
+                    </div>
+                </div>
+
+                <!-- Roster de Jugadores (4 Titulares + 1 Suplente) -->
+                <div class="pt-2">
+                    <label class="block text-xs font-bold uppercase text-belivers-blue mb-2">
+                        <i class="fa-solid fa-users mr-1"></i> Roster de Jugadores (Nick e ID de Free Fire)
+                    </label>
+                    <div class="space-y-2.5 bg-belivers-dark/60 p-3.5 rounded-xl border border-belivers-border">
+                        <!-- Jugador 1 (Capitán) -->
+                        <div class="grid grid-cols-12 gap-2 items-center">
+                            <span class="col-span-3 sm:col-span-2 text-[11px] font-bold text-belivers-green">Capitán *</span>
+                            <input type="text" id="p1-nick" required placeholder="Nick J1" class="col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                            <input type="text" id="p1-id" required placeholder="ID Free Fire" class="col-span-4 sm:col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                        </div>
+                        <!-- Jugador 2 -->
+                        <div class="grid grid-cols-12 gap-2 items-center">
+                            <span class="col-span-3 sm:col-span-2 text-[11px] font-semibold text-slate-400">Titular 2 *</span>
+                            <input type="text" id="p2-nick" required placeholder="Nick J2" class="col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                            <input type="text" id="p2-id" required placeholder="ID Free Fire" class="col-span-4 sm:col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                        </div>
+                        <!-- Jugador 3 -->
+                        <div class="grid grid-cols-12 gap-2 items-center">
+                            <span class="col-span-3 sm:col-span-2 text-[11px] font-semibold text-slate-400">Titular 3 *</span>
+                            <input type="text" id="p3-nick" required placeholder="Nick J3" class="col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                            <input type="text" id="p3-id" required placeholder="ID Free Fire" class="col-span-4 sm:col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                        </div>
+                        <!-- Jugador 4 -->
+                        <div class="grid grid-cols-12 gap-2 items-center">
+                            <span class="col-span-3 sm:col-span-2 text-[11px] font-semibold text-slate-400">Titular 4 *</span>
+                            <input type="text" id="p4-nick" required placeholder="Nick J4" class="col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                            <input type="text" id="p4-id" required placeholder="ID Free Fire" class="col-span-4 sm:col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-green focus:outline-none">
+                        </div>
+                        <!-- Suplente -->
+                        <div class="grid grid-cols-12 gap-2 items-center pt-1 border-t border-belivers-border/50">
+                            <span class="col-span-3 sm:col-span-2 text-[11px] font-semibold text-slate-500">Suplente</span>
+                            <input type="text" id="p5-nick" placeholder="Nick Suplente (Opc.)" class="col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-blue focus:outline-none">
+                            <input type="text" id="p5-id" placeholder="ID Free Fire" class="col-span-4 sm:col-span-5 bg-belivers-card border border-belivers-border rounded-lg px-3 py-2 text-xs text-white focus:border-belivers-blue focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeModal('modal-registro')" class="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-sm font-semibold cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="belivers-gradient-bg text-belivers-dark font-gamer font-extrabold text-lg px-6 py-2.5 rounded-xl shadow-lg shadow-belivers-green/20 hover:opacity-95 cursor-pointer">
+                        CONFIRMAR INSCRIPCIÓN
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. MODAL DE TICKET / COMPROBANTE GENERADO -->
+    <div id="modal-ticket" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-belivers-card border border-belivers-green/50 rounded-2xl max-w-md w-full p-6 shadow-2xl text-center space-y-5 relative">
+            <div class="w-16 h-16 rounded-2xl belivers-gradient-bg text-belivers-dark flex items-center justify-center text-3xl mx-auto shadow-lg">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h3 class="font-gamer font-extrabold text-2xl text-white">¡CUPO RESERVADO CON ÉXITO!</h3>
+                <p class="text-xs text-slate-400">Copia tu comprobante oficial y envíalo al grupo de WhatsApp de coordinación.</p>
+            </div>
+
+            <!-- Caja de Texto del Ticket -->
+            <div class="bg-belivers-dark border border-belivers-border rounded-xl p-4 text-left font-mono text-xs text-slate-200 whitespace-pre-line select-all" id="ticket-content">
+                <!-- Generado dinámicamente -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="copyTicketToClipboard()" class="flex-1 belivers-gradient-bg text-belivers-dark font-gamer font-extrabold text-base py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i> Copiar Comprobante
+                </button>
+                <button onclick="closeModal('modal-ticket')" class="px-5 py-3 rounded-xl bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL VER LISTA DE EQUIPOS DE UNA SALA ESPECÍFICA -->
+    <div id="modal-lista-sala" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-belivers-card border border-belivers-border rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative my-8">
+            <button onclick="closeModal('modal-lista-sala')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-4">
+                <span id="modal-sala-badge" class="text-xs font-bold uppercase px-2.5 py-0.5 rounded bg-belivers-blue/20 text-belivers-blue">SALA</span>
+                <h3 id="modal-sala-titulo" class="font-gamer font-extrabold text-2xl text-white mt-1">Lista de Escuadras</h3>
+                <p id="modal-sala-subtitulo" class="text-xs text-slate-400">Slots ocupados actualmente</p>
+            </div>
+
+            <div id="modal-sala-equipos-list" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
+                <!-- Lista de equipos en esta sala -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL REGLAMENTO Y PUNTUACIÓN OFICIAL -->
+    <div id="modal-reglamento" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-belivers-card border border-belivers-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8 space-y-5">
+            <button onclick="closeModal('modal-reglamento')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div>
+                <span class="text-xs font-bold uppercase text-belivers-green">Normativa Oficial</span>
+                <h3 class="font-gamer font-extrabold text-3xl text-white">REGLAMENTO Y SISTEMA DE PUNTOS</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Tabla de Puntos por Posición -->
+                <div class="bg-belivers-dark border border-belivers-border rounded-xl p-4">
+                    <h4 class="font-gamer font-bold text-lg text-belivers-blue mb-2">PUNTOS POR POSICIÓN</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li class="flex justify-between font-bold text-belivers-green"><span>🥇 1er Lugar (BOOYAH):</span> <span>12 Puntos</span></li>
+                        <li class="flex justify-between"><span>🥈 2do Lugar:</span> <span>9 Puntos</span></li>
+                        <li class="flex justify-between"><span>🥉 3er Lugar:</span> <span>8 Puntos</span></li>
+                        <li class="flex justify-between"><span>4to Lugar:</span> <span>7 Puntos</span></li>
+                        <li class="flex justify-between"><span>5to Lugar:</span> <span>6 Puntos</span></li>
+                        <li class="flex justify-between"><span>6to Lugar:</span> <span>5 Puntos</span></li>
+                        <li class="flex justify-between"><span>7mo Lugar:</span> <span>4 Puntos</span></li>
+                        <li class="flex justify-between"><span>8vo Lugar:</span> <span>3 Puntos</span></li>
+                        <li class="flex justify-between"><span>9no Lugar:</span> <span>2 Puntos</span></li>
+                        <li class="flex justify-between"><span>10mo Lugar:</span> <span>1 Punto</span></li>
+                        <li class="flex justify-between text-slate-500"><span>11vo - 12vo Lugar:</span> <span>0 Puntos</span></li>
+                    </ul>
+                    <div class="mt-3 pt-2 border-t border-belivers-border flex justify-between text-xs font-bold text-amber-400">
+                        <span>💀 Cada Eliminación (Kill):</span>
+                        <span>+1 Punto</span>
+                    </div>
+                </div>
+
+                <!-- Reglas de Sala -->
+                <div class="bg-belivers-dark border border-belivers-border rounded-xl p-4 space-y-2.5 text-xs text-slate-300">
+                    <h4 class="font-gamer font-bold text-lg text-belivers-green mb-2">REGLAS DE SALA</h4>
+                    <p><strong class="text-white">1. Puntualidad:</strong> Las salas se crean 15 min antes. Tolerancia máxima de 5 minutos tras pasar el ID y contraseña.</p>
+                    <p><strong class="text-white">2. Tags Obligatorios:</strong> Al menos 3 jugadores de la escuadra deben portar el Tag registrado.</p>
+                    <p><strong class="text-white">3. Prohibiciones:</strong> Cero uso de archivos, macros, emuladores no autorizados o bugs de mapa. Sanción: Ban permanente del clan.</p>
+                    <p><strong class="text-white">4. Capturas:</strong> El capitán debe tomar captura de tabla final de cada mapa para validar puntos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MODAL GUÍA PASO A PASO PARA SUBIR A GITHUB -->
+    <div id="modal-guia-github" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-belivers-card border border-belivers-blue/50 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8 space-y-5">
+            <button onclick="closeModal('modal-guia-github')" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-belivers-blue/20 text-belivers-blue flex items-center justify-center text-2xl">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase text-belivers-green">Tutorial Rápido</span>
+                    <h3 class="font-gamer font-extrabold text-2xl sm:text-3xl text-white">CÓMO PUBLICAR TU WEB EN GITHUB PAGES</h3>
+                </div>
+            </div>
+
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside bg-belivers-dark p-5 rounded-xl border border-belivers-border">
+                <li>Crea una cuenta gratuita en <strong class="text-white">github.com</strong> e inicia sesión.</li>
+                <li>Haz clic en el botón verde <strong class="text-belivers-green">"New"</strong> (Nuevo repositorio) y ponle de nombre <code class="bg-slate-800 px-1.5 py-0.5 rounded text-belivers-blue">ascensos-belivers</code>. Déjalo en <strong class="text-white">Public</strong> y créalo.</li>
+                <li>Dentro de tu repositorio, haz clic en <strong class="text-white">"Add file" → "Create new file"</strong>.</li>
+                <li>Escribe exactamente <code class="bg-slate-800 px-1.5 py-0.5 rounded text-belivers-green">index.html</code> como nombre del archivo, pega todo este código y haz clic en <strong class="text-belivers-green">"Commit changes"</strong>.</li>
+                <li>Ve a la pestaña <strong class="text-white">Settings (Configuración)</strong> del repositorio → en el menú izquierdo entra a <strong class="text-belivers-blue">Pages</strong>.</li>
+                <li>En <em>Branch</em> selecciona <strong class="text-white">main</strong> y dale a <strong class="text-white">Save</strong>. En 1 minuto GitHub te dará el enlace oficial de tu página (ej: <em>tuusuario.github.io/ascensos-belivers</em>).</li>
+            </ol>
+
+            <div class="flex justify-end">
+                <button onclick="closeModal('modal-guia-github')" class="belivers-gradient-bg text-belivers-dark font-gamer font-extrabold px-6 py-2.5 rounded-xl cursor-pointer">
+                    ¡Entendido!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. MODAL LOGIN ADMINISTRADOR -->
+    <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-belivers-card border border-belivers-border rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <h3 class="font-gamer font-extrabold text-2xl text-white flex items-center gap-2">
+                <i class="fa-solid fa-lock text-belivers-green"></i> ACCESO STAFF / ADMIN
+            </h3>
+            <p class="text-xs text-slate-400">Ingresa la contraseña de administrador para gestionar salas y equipos (Contraseña demo: <strong class="text-white">admin123</strong>).</p>
+            <input type="password" id="admin-password-input" placeholder="Contraseña..." class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-belivers-green">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('modal-admin-login')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancelar</button>
+                <button onclick="verifyAdminPassword()" class="belivers-gradient-bg text-belivers-dark font-bold px-5 py-2 rounded-xl text-xs">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. MODAL CREAR NUEVA SALA (SOLO ADMIN) -->
+    <div id="modal-nueva-sala" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-belivers-card border border-belivers-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 class="font-gamer font-extrabold text-2xl text-white">CREAR NUEVA JORNADA</h3>
+            <form onsubmit="handleCreateSala(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Nombre de la Jornada</label>
+                    <input type="text" id="new-sala-titulo" required placeholder="Ej: Jornada Belivers - Nocturna #14" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Horario (LATAM)</label>
+                        <input type="text" id="new-sala-hora" required placeholder="Hoy, 21:00 hrs" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-3.5 py-2 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Cupos Máximos</label>
+                        <input type="number" id="new-sala-max" required value="12" min="4" max="48" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-3.5 py-2 text-sm text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Mapas / Salas</label>
+                    <input type="text" id="new-sala-mapas" required value="Bermuda / Purgatorio / Kalahari (3 Salas)" class="w-full bg-belivers-dark border border-belivers-border rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-nueva-sala')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs">Cancelar</button>
+                    <button type="submit" class="belivers-gradient-bg text-belivers-dark font-bold px-5 py-2 rounded-xl text-xs">Crear Sala</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT (ESTADO, LOCALSTORAGE Y RENDERIZADO)                -->
+    <!-- ===================================================================== -->
+    <script>
+        // Datos iniciales por defecto para demostración realista
+        const DEFAULT_DATA = {
+            jornadas: [
+                {
+                    id: 'j-12',
+                    titulo: 'Jornada Belivers - Mixto #12',
+                    hora: 'Hoy, 20:00 hrs (GMT-5)',
+                    mapas: 'Bermuda / Purgatorio / Kalahari',
+                    salasCount: '4 Salas',
+                    maxCupos: 12,
+                    cerrada: false,
+                    destacada: true
+                },
+                {
+                    id: 'j-13',
+                    titulo: 'Liga Ascensos Belivers - Grupo B',
+                    hora: 'Hoy, 21:30 hrs (GMT-5)',
+                    mapas: 'Bermuda / Alpes / Nexterra',
+                    salasCount: '3 Salas',
+                    maxCupos: 12,
+                    cerrada: false,
+                    destacada: false
+                },
+                {
+                    id: 'j-14',
+                    titulo: 'Entrenamiento Elite Belivers (Top 12)',
+                    hora: 'Mañana, 19:30 hrs (GMT-5)',
+                    mapas: 'Bermuda / Purgatorio / Kalahari / Alpes',
+                    salasCount: '4 Salas',
+                    maxCupos: 12,
+                    cerrada: true,
+                    destacada: false
+                }
+            ],
+            equipos: [
+                {
+                    id: 'eq-1',
+                    jornadaId: 'j-12',
+                    tag: 'BLV',
+                    nombre: 'BELIVERS ESPORTS',
+                    whatsapp: '+52 55 8910 1122',
+                    discord: 'belivers_cap',
+                    jugadores: [
+                        { nick: 'BLV・KRONOS', id: '194827361' },
+                        { nick: 'BLV・VIPER', id: '283746519' },
+                        { nick: 'BLV・SHADOW', id: '918273645' },
+                        { nick: 'BLV・ZEUS', id: '564738291' }
+                    ]
+                },
+                {
+                    id: 'eq-2',
+                    jornadaId: 'j-12',
+                    tag: 'NKG',
+                    nombre: 'NORTH KINGS',
+                    whatsapp: '+57 300 445 6677',
+                    discord: 'nkg_leader',
+                    jugadores: [
+                        { nick: 'NKG・REX', id: '334455667' },
+                        { nick: 'NKG・TOXIC', id: '778899001' },
+                        { nick: 'NKG・NOVA', id: '112233445' },
+                        { nick: 'NKG・GHOST', id: '998877665' }
+                    ]
+                },
+                {
+                    id: 'eq-3',
+                    jornadaId: 'j-12',
+                    tag: 'DRG',
+                    nombre: 'DRAGONES LATAM',
+                    whatsapp: '+51 987 654 321',
+                    discord: '',
+                    jugadores: [
+                        { nick: 'DRG・FUEGO', id: '445566778' },
+                        { nick: 'DRG・RAYO', id: '889900112' },
+                        { nick: 'DRG・TITAN', id: '223344556' },
+                        { nick: 'DRG・ALPHA', id: '667788990' }
+                    ]
+                },
+                {
+                    id: 'eq-4',
+                    jornadaId: 'j-13',
+                    tag: 'NVA',
+                    nombre: 'NOVA FF',
+                    whatsapp: '+54 11 2233 4455',
+                    discord: 'novaff_ok',
+                    jugadores: [
+                        { nick: 'NVA・LION', id: '551122334' },
+                        { nick: 'NVA・STORM', id: '662233445' },
+                        { nick: 'NVA・BLAZE', id: '773344556' },
+                        { nick: 'NVA・FROST', id: '884455667' }
+                    ]
+                }
+            ],
+            ranking: [
+                { pos: 1, tag: 'BLV', nombre: 'BELIVERS ESPORTS', salas: 12, booyahs: 4, kills: 80, puntos: 128 },
+                { pos: 2, tag: 'NKG', nombre: 'NORTH KINGS', salas: 12, booyahs: 3, kills: 69, puntos: 112 },
+                { pos: 3, tag: 'NVA', nombre: 'NOVA FF', salas: 12, booyahs: 2, kills: 62, puntos: 98 },
+                { pos: 4, tag: 'DRG', nombre: 'DRAGONES LATAM', salas: 12, booyahs: 1, kills: 54, puntos: 86 },
+                { pos: 5, tag: 'KIK', nombre: 'KIKI E-SPORTS', salas: 12, booyahs: 1, kills: 48, puntos: 79 },
+                { pos: 6, tag: 'VTX', nombre: 'VORTEX GAMING', salas: 10, booyahs: 1, kills: 41, puntos: 68 },
+                { pos: 7, tag: 'PHX', nombre: 'PHOENIX SQUAD', salas: 10, booyahs: 0, kills: 39, puntos: 59 }
+            ]
+        };
+
+        // Estado global de la aplicación
+        let appState = {
+            jornadas: [],
+            equipos: [],
+            ranking: [],
+            isAdmin: false
+        };
+
+        // Inicialización al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderAll();
+            startCountdown();
+        });
+
+        // Cargar datos desde LocalStorage o usar los por defecto
+        function loadState() {
+            try {
+                const savedJornadas = localStorage.getItem('belivers_jornadas');
+                const savedEquipos = localStorage.getItem('belivers_equipos');
+                const savedRanking = localStorage.getItem('belivers_ranking');
+
+                appState.jornadas = savedJornadas ? JSON.parse(savedJornadas) : JSON.parse(JSON.stringify(DEFAULT_DATA.jornadas));
+                appState.equipos = savedEquipos ? JSON.parse(savedEquipos) : JSON.parse(JSON.stringify(DEFAULT_DATA.equipos));
+                appState.ranking = savedRanking ? JSON.parse(savedRanking) : JSON.parse(JSON.stringify(DEFAULT_DATA.ranking));
+            } catch (e) {
+                console.error('Error cargando localStorage:', e);
+                appState.jornadas = DEFAULT_DATA.jornadas;
+                appState.equipos = DEFAULT_DATA.equipos;
+                appState.ranking = DEFAULT_DATA.ranking;
+            }
+        }
+
+        // Guardar datos en LocalStorage
+        function saveState() {
+            try {
+                localStorage.setItem('belivers_jornadas', JSON.stringify(appState.jornadas));
+                localStorage.setItem('belivers_equipos', JSON.stringify(appState.equipos));
+                localStorage.setItem('belivers_ranking', JSON.stringify(appState.ranking));
+            } catch (e) {
+                console.error('Error guardando en localStorage:', e);
+            }
+        }
+
+        // Renderizar toda la interfaz
+        function renderAll() {
+            renderJornadas();
+            renderSidebarTop5();
+            renderFullRanking();
+            updateStats();
+            populateSelects();
+            renderEquiposView();
+        }
+
+        // Actualizar tarjetas de estadísticas
+        function updateStats() {
+            let totalCuposLibres = 0;
+            appState.jornadas.forEach(j => {
+                if (!j.cerrada) {
+                    const inscritos = appState.equipos.filter(e => e.jornadaId === j.id).length;
+                    const libres = Math.max(0, j.maxCupos - inscritos);
+                    totalCuposLibres += libres;
+                }
+            });
+            document.getElementById('stat-cupos-libres').textContent = totalCuposLibres;
+            document.getElementById('stat-equipos-activos').textContent = 336 + appState.equipos.length;
+        }
+
+        // Renderizar tarjetas de Jornadas / Cupos
+        function renderJornadas() {
+            const container = document.getElementById('jornadas-list');
+            container.innerHTML = '';
+
+            appState.jornadas.forEach(jornada => {
+                const inscritosList = appState.equipos.filter(e => e.jornadaId === jornada.id);
+                const ocupados = inscritosList.length;
+                const libres = Math.max(0, jornada.maxCupos - ocupados);
+                const porcentaje = Math.min(100, Math.round((ocupados / jornada.maxCupos) * 100));
+                const estaLlena = jornada.cerrada || libres === 0;
+
+                // Estado visual de la insignia
+                let badgeHTML = '';
+                let cardBorderClass = 'border-belivers-border';
+                if (estaLlena) {
+                    badgeHTML = `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-red-500/15 text-red-400 border border-red-500/30">SALA LLENA / CERRADA</span>`;
+                } else if (libres <= 3) {
+                    badgeHTML = `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30 animate-pulse">¡ÚLTIMOS ${libres} CUPOS!</span>`;
+                    cardBorderClass = 'border-belivers-green/50';
+                } else {
+                    badgeHTML = `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-belivers-green/15 text-belivers-green border border-belivers-green/30">¡INSCRIPCIONES ABIERTAS!</span>`;
+                    if (jornada.destacada) cardBorderClass = 'border-belivers-green/50 shadow-lg shadow-belivers-green/5';
+                }
+
+                // Controles de administrador si está activo
+                const adminControls = appState.isAdmin ? `
+                    <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
+                        <button onclick="toggleSalaEstado('${jornada.id}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 font-semibold">
+                            ${jornada.cerrada ? '🔓 Abrir Sala' : '🔒 Cerrar Sala'}
+                        </button>
+                        <button onclick="deleteSala('${jornada.id}')" class="px-2.5 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-xs text-red-300 font-semibold">
+                            <i class="fa-solid fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = `bg-belivers-card hover:bg-belivers-cardHover border ${cardBorderClass} rounded-2xl p-5 transition-all`;
+                card.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 class="font-gamer font-extrabold text-xl sm:text-2xl text-white">${jornada.titulo}</h3>
+                                ${badgeHTML}
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+                                <span><i class="fa-regular fa-clock text-belivers-blue mr-1"></i>${jornada.hora}</span>
+                                <span><i class="fa-solid fa-map-location-dot text-belivers-green mr-1"></i>${jornada.mapas}</span>
+                                <span><i class="fa-solid fa-gamepad text-purple-400 mr-1"></i>${jornada.salasCount}</span>
+                            </div>
+
+                            <!-- Barra de progreso de cupos -->
+                            <div class="pt-1 max-w-md">
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-slate-300">${ocupados} / ${jornada.maxCupos} Cupos Reservados</span>
+                                    <span class="${estaLlena ? 'text-red-400' : 'text-belivers-green'}">
+                                        ${estaLlena ? 'Sin cupos' : `${libres} Cupos Libres`}
+                                    </span>
+                                </div>
+                                <div class="w-full h-2.5 bg-belivers-dark rounded-full overflow-hidden border border-slate-800">
+                                    <div class="h-full rounded-full transition-all duration-500 ${estaLlena ? 'bg-red-500' : 'belivers-gradient-bg'}" style="width: ${porcentaje}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción de la Tarjeta -->
+                        <div class="flex flex-row md:flex-col items-center md:items-end gap-2.5 shrink-0">
+                            ${!estaLlena ? `
+                                <button onclick="openRegistroModal('${jornada.id}')" class="w-full md:w-auto belivers-gradient-bg hover:opacity-95 text-belivers-dark font-gamer font-extrabold text-base px-5 py-2.5 rounded-xl shadow-md shadow-belivers-green/20 transition-transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Apartar Cupo
+                                </button>
+                            ` : `
+                                <button disabled class="w-full md:w-auto bg-slate-800 text-slate-500 font-gamer font-bold text-base px-5 py-2.5 rounded-xl cursor-not-allowed">
+                                    Inscripciones Cerradas
+                                </button>
+                            `}
+
+                            <button onclick="openVerSalaModal('${jornada.id}')" class="w-full md:w-auto px-4 py-2 rounded-xl bg-belivers-dark hover:bg-slate-800 border border-belivers-border text-xs font-semibold text-slate-300 hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-list-ul text-belivers-blue"></i> Ver Equipos (${ocupados})
+                            </button>
+                        </div>
+                    </div>
+                    ${adminControls}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Renderizar Top 5 en la barra lateral
+        function renderSidebarTop5() {
+            const container = document.getElementById('sidebar-top5');
+            container.innerHTML = '';
+
+            appState.ranking.slice(0, 5).forEach((item, index) => {
+                let rankBadge = `<span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 font-gamer font-bold text-sm flex items-center justify-center">#${index + 1}</span>`;
+                if (index === 0) rankBadge = `<span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40 font-gamer font-extrabold text-sm flex items-center justify-center">#1</span>`;
+                if (index === 1) rankBadge = `<span class="w-6 h-6 rounded-lg bg-slate-300/20 text-slate-200 border border-slate-400/40 font-gamer font-extrabold text-sm flex items-center justify-center">#2</span>`;
+                if (index === 2) rankBadge = `<span class="w-6 h-6 rounded-lg bg-orange-600/20 text-orange-400 border border-orange-500/40 font-gamer font-extrabold text-sm flex items-center justify-center">#3</span>`;
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between p-2.5 rounded-xl bg-belivers-dark/70 border border-belivers-border/70 hover:border-belivers-blue/40 transition-colors';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        ${rankBadge}
+                        <div class="truncate">
+                            <p class="font-gamer font-bold text-base text-white truncate">${item.nombre}</p>
+                            <p class="text-[11px] text-amber-400/90"><i class="fa-solid fa-fire-flame-curved mr-1"></i>Booyah x${item.booyahs}</p>
+                        </div>
+                    </div>
+                    <span class="font-gamer font-extrabold text-base text-belivers-green shrink-0 ml-2">${item.puntos} PTS</span>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Renderizar Tabla Completa de Ranking
+        function renderFullRanking() {
+            const tbody = document.getElementById('full-ranking-body');
+            tbody.innerHTML = '';
+
+            appState.ranking.forEach((team, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-800/40 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-gamer font-extrabold text-base ${idx === 0 ? 'text-amber-400' : 'text-slate-300'}">#${idx + 1}</td>
+                    <td class="py-3.5 px-4">
+                        <span class="inline-block px-2 py-0.5 rounded bg-belivers-blue/15 text-belivers-blue font-bold text-xs mr-2">${team.tag}</span>
+                        <span class="font-gamer font-bold text-base text-white">${team.nombre}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center text-slate-300">${team.salas}</td>
+                    <td class="py-3.5 px-4 text-center font-bold text-amber-400">${team.booyahs}</td>
+                    <td class="py-3.5 px-4 text-center text-slate-300">${team.kills}</td>
+                    <td class="py-3.5 px-4 text-right font-gamer font-extrabold text-lg text-belivers-green">${team.puntos} PTS</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Renderizar Vista de Equipos Inscritos
+        function renderEquiposView() {
+            const filterVal = document.getElementById('filter-jornada-equipos').value;
+            const grid = document.getElementById('equipos-grid');
+            grid.innerHTML = '';
+
+            const filtered = filterVal === 'all' 
+                ? appState.equipos 
+                : appState.equipos.filter(e => e.jornadaId === filterVal);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-belivers-card border border-belivers-border rounded-2xl p-8 text-center text-slate-400">
+                        <i class="fa-solid fa-users-slash text-3xl mb-2 text-slate-600"></i>
+                        <p>Aún no hay equipos inscritos en esta selección.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((eq, index) => {
+                const jornada = appState.jornadas.find(j => j.id === eq.jornadaId);
+                const jugadoresHTML = eq.jugadores.map((j, i) => `
+                    <div class="flex justify-between text-xs py-1 border-b border-slate-800/70 last:border-0">
+                        <span class="text-slate-200 font-medium">${i === 0 ? '👑 ' : ''}${j.nick}</span>
+                        <span class="font-mono text-slate-400">ID: ${j.id}</span>
+                    </div>
+                `).join('');
+
+                const deleteBtn = appState.isAdmin ? `
+                    <button onclick="deleteEquipo('${eq.id}')" class="text-xs text-red-400 hover:text-red-300 font-semibold">
+                        <i class="fa-solid fa-trash mr-1"></i>Expulsar
+                    </button>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = 'bg-belivers-card border border-belivers-border rounded-2xl p-4 space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-belivers-green/15 text-belivers-green border border-belivers-green/30 font-gamer font-bold text-xs">
+                                    ${eq.tag}
+                                </span>
+                                <h4 class="font-gamer font-extrabold text-lg text-white">${eq.nombre}</h4>
+                            </div>
+                            <p class="text-[11px] text-belivers-blue mt-0.5">${jornada ? jornada.titulo : 'Sala General'}</p>
+                        </div>
+                        ${deleteBtn}
+                    </div>
+                    <div class="bg-belivers-dark/80 rounded-xl p-3 border border-belivers-border/60">
+                        ${jugadoresHTML}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Llenar selects de jornadas en formularios y filtros
+        function populateSelects() {
+            const regSelect = document.getElementById('reg-jornada');
+            const filterSelect = document.getElementById('filter-jornada-equipos');
+            const currentFilter = filterSelect.value;
+
+            regSelect.innerHTML = '';
+            filterSelect.innerHTML = '<option value="all">Todas las Jornadas</option>';
+
+            appState.jornadas.forEach(j => {
+                const ocupados = appState.equipos.filter(e => e.jornadaId === j.id).length;
+                const libres = Math.max(0, j.maxCupos - ocupados);
+
+                // Para filtro
+                const optFilter = document.createElement('option');
+                optFilter.value = j.id;
+                optFilter.textContent = `${j.titulo} (${ocupados}/${j.maxCupos})`;
+                filterSelect.appendChild(optFilter);
+
+                // Para formulario de registro (solo abiertas con cupos)
+                if (!j.cerrada && libres > 0) {
+                    const optReg = document.createElement('option');
+                    optReg.value = j.id;
+                    optReg.textContent = `${j.titulo} — ${j.hora} (${libres} cupos libres)`;
+                    regSelect.appendChild(optReg);
+                }
+            });
+
+            if (currentFilter) filterSelect.value = currentFilter;
+        }
+
+        // Abrir Modal de Registro preseleccionando una sala
+        function openRegistroModal(jornadaId = null) {
+            populateSelects();
+            const select = document.getElementById('reg-jornada');
+            if (select.options.length === 0) {
+                showToast('Todas las salas están llenas por el momento.', 'error');
+                return;
+            }
+            if (jornadaId) {
+                select.value = jornadaId;
+            }
+            openModal('modal-registro');
+        }
+
+        // Procesar envío de formulario de inscripción
+        function handleRegistroSubmit(event) {
+            event.preventDefault();
+
+            const jornadaId = document.getElementById('reg-jornada').value;
+            const tag = document.getElementById('reg-tag').value.trim().toUpperCase();
+            const nombre = document.getElementById('reg-nombre').value.trim().toUpperCase();
+            const whatsapp = document.getElementById('reg-whatsapp').value.trim();
+            const discord = document.getElementById('reg-discord').value.trim();
+
+            const jugadores = [
+                { nick: document.getElementById('p1-nick').value.trim(), id: document.getElementById('p1-id').value.trim() },
+                { nick: document.getElementById('p2-nick').value.trim(), id: document.getElementById('p2-id').value.trim() },
+                { nick: document.getElementById('p3-nick').value.trim(), id: document.getElementById('p3-id').value.trim() },
+                { nick: document.getElementById('p4-nick').value.trim(), id: document.getElementById('p4-id').value.trim() }
+            ];
+
+            const p5Nick = document.getElementById('p5-nick').value.trim();
+            const p5Id = document.getElementById('p5-id').value.trim();
+            if (p5Nick && p5Id) {
+                jugadores.push({ nick: p5Nick + ' (Sup)', id: p5Id });
+            }
+
+            const jornada = appState.jornadas.find(j => j.id === jornadaId);
+            const inscritosActuales = appState.equipos.filter(e => e.jornadaId === jornadaId).length;
+
+            if (!jornada || inscritosActuales >= jornada.maxCupos) {
+                showToast('Lo sentimos, esta sala acaba de llenarse.', 'error');
+                return;
+            }
+
+            const nuevoEquipo = {
+                id: 'eq-' + Date.now(),
+                jornadaId,
+                tag,
+                nombre,
+                whatsapp,
+                discord,
+                jugadores
+            };
+
+            appState.equipos.push(nuevoEquipo);
+            saveState();
+            renderAll();
+
+            // Limpiar formulario y cerrar modal de registro
+            document.getElementById('form-registro-equipo').reset();
+            closeModal('modal-registro');
+
+            // Generar comprobante para WhatsApp
+            const slotNumber = inscritosActuales + 1;
+            const ticketText = `🔥 *COMPROBANTE ASCENSOS BELIVERS* 🔥
+🏆 *Jornada:* ${jornada.titulo}
+⏰ *Horario:* ${jornada.hora}
+🛡️ *Escuadra:* [${tag}] ${nombre}
+🎟️ *Slot Asignado:* #${slotNumber} de ${jornada.maxCupos}
+
+👥 *ROSTER CONFIRMADO:*
+1. ${jugadores[0].nick} (ID: ${jugadores[0].id})
+2. ${jugadores[1].nick} (ID: ${jugadores[1].id})
+3. ${jugadores[2].nick} (ID: ${jugadores[2].id})
+4. ${jugadores[3].nick} (ID: ${jugadores[3].id})
+${jugadores[4] ? `5. ${jugadores[4].nick} (ID: ${jugadores[4].id})\n` : ''}
+✅ _Enviado desde la plataforma oficial Ascensos Belivers_`;
+
+            document.getElementById('ticket-content').textContent = ticketText;
+            openModal('modal-ticket');
+            showToast(`¡Equipo [${tag}] ${nombre} inscrito en Slot #${slotNumber}!`, 'success');
+        }
+
+        // Copiar ticket al portapapeles de forma segura
+        function copyTicketToClipboard() {
+            const text = document.getElementById('ticket-content').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('¡Comprobante copiado! Pégalo en el grupo de WhatsApp.', 'success');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente. Selecciona el texto y cópialo.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Abrir Modal para ver equipos de una sala específica
+        function openVerSalaModal(jornadaId) {
+            const jornada = appState.jornadas.find(j => j.id === jornadaId);
+            if (!jornada) return;
+
+            const equiposSala = appState.equipos.filter(e => e.jornadaId === jornadaId);
+            document.getElementById('modal-sala-badge').textContent = jornada.hora;
+            document.getElementById('modal-sala-titulo').textContent = jornada.titulo;
+            document.getElementById('modal-sala-subtitulo').textContent = `${equiposSala.length} de ${jornada.maxCupos} slots confirmados`;
+
+            const listContainer = document.getElementById('modal-sala-equipos-list');
+            listContainer.innerHTML = '';
+
+            for (let i = 0; i < jornada.maxCupos; i++) {
+                const eq = equiposSala[i];
+                const slotDiv = document.createElement('div');
+                if (eq) {
+                    slotDiv.className = 'flex items-center justify-between p-3 rounded-xl bg-belivers-dark border border-belivers-green/30';
+                    slotDiv.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-belivers-green/20 text-belivers-green font-gamer font-bold text-sm flex items-center justify-center">#${i + 1}</span>
+                            <div>
+                                <p class="font-gamer font-bold text-base text-white">[${eq.tag}] ${eq.nombre}</p>
+                                <p class="text-[11px] text-slate-400">Cap: ${eq.jugadores[0].nick}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold text-belivers-green"><i class="fa-solid fa-circle-check mr-1"></i>Confirmado</span>
+                    `;
+                } else {
+                    slotDiv.className = 'flex items-center justify-between p-3 rounded-xl bg-belivers-dark/40 border border-dashed border-slate-800';
+                    slotDiv.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-800/70 text-slate-500 font-gamer font-bold text-sm flex items-center justify-center">#${i + 1}</span>
+                            <span class="text-xs text-slate-500 italic">Slot disponible para escuadra</span>
+                        </div>
+                        ${!jornada.cerrada ? `<button onclick="closeModal('modal-lista-sala'); openRegistroModal('${jornada.id}')" class="text-xs font-bold text-belivers-blue hover:underline cursor-pointer">Ocupar →</button>` : ''}
+                    `;
+                }
+                listContainer.appendChild(slotDiv);
+            }
+
+            openModal('modal-lista-sala');
+        }
+
+        // Navegación por pestañas
+        function switchTab(tabName) {
+            document.getElementById('view-cupos').classList.add('hidden');
+            document.getElementById('view-equipos').classList.add('hidden');
+            document.getElementById('view-ranking').classList.add('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all';
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn active px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-belivers-green/15 text-belivers-green border border-belivers-green/30';
+            }
+        }
+
+        // Funciones de Modales y Menú Móvil
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // FUNCIONES DE ADMINISTRACIÓN (SIMULADO CON LOCALSTORAGE)
+        // =====================================================================
+        function toggleAdminMode() {
+            if (appState.isAdmin) {
+                logoutAdmin();
+            } else {
+                openModal('modal-admin-login');
+            }
+        }
+
+        function verifyAdminPassword() {
+            const pass = document.getElementById('admin-password-input').value;
+            if (pass === 'admin123') {
+                appState.isAdmin = true;
+                document.getElementById('admin-bar').classList.remove('hidden');
+                document.getElementById('btn-admin-toggle').classList.add('text-amber-400', 'border-amber-400/50');
+                document.getElementById('admin-password-input').value = '';
+                closeModal('modal-admin-login');
+                renderAll();
+                showToast('Modo Administrador activado.', 'success');
+            } else {
+                showToast('Contraseña incorrecta. Usa: admin123', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            appState.isAdmin = false;
+            document.getElementById('admin-bar').classList.add('hidden');
+            document.getElementById('btn-admin-toggle').classList.remove('text-amber-400', 'border-amber-400/50');
+            renderAll();
+            showToast('Sesión de administrador cerrada.', 'info');
+        }
+
+        function toggleSalaEstado(jornadaId) {
+            const j = appState.jornadas.find(item => item.id === jornadaId);
+            if (j) {
+                j.cerrada = !j.cerrada;
+                saveState();
+                renderAll();
+                showToast(`Sala ${j.cerrada ? 'cerrada' : 'abierta'} correctamente.`, 'info');
+            }
+        }
+
+        function deleteSala(jornadaId) {
+            appState.jornadas = appState.jornadas.filter(j => j.id !== jornadaId);
+            appState.equipos = appState.equipos.filter(e => e.jornadaId !== jornadaId);
+            saveState();
+            renderAll();
+            showToast('Jornada eliminada.', 'info');
+        }
+
+        function deleteEquipo(equipoId) {
+            appState.equipos = appState.equipos.filter(e => e.id !== equipoId);
+            saveState();
+            renderAll();
+            showToast('Equipo eliminado de la sala.', 'info');
+        }
+
+        function handleCreateSala(e) {
+            e.preventDefault();
+            const titulo = document.getElementById('new-sala-titulo').value.trim();
+            const hora = document.getElementById('new-sala-hora').value.trim();
+            const maxCupos = parseInt(document.getElementById('new-sala-max').value, 10) || 12;
+            const mapas = document.getElementById('new-sala-mapas').value.trim();
+
+            appState.jornadas.unshift({
+                id: 'j-' + Date.now(),
+                titulo,
+                hora,
+                mapas,
+                salasCount: '3 Salas',
+                maxCupos,
+                cerrada: false,
+                destacada: true
+            });
+
+            saveState();
+            renderAll();
+            closeModal('modal-nueva-sala');
+            e.target.reset();
+            showToast('Nueva jornada publicada en la plataforma.', 'success');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('belivers_jornadas');
+            localStorage.removeItem('belivers_equipos');
+            localStorage.removeItem('belivers_ranking');
+            loadState();
+            renderAll();
+            showToast('Datos restaurados a valores iniciales.', 'info');
+        }
+
+        // =====================================================================
+        // CONTADOR REGRESIVO EN VIVO Y NOTIFICACIONES TOAST
+        // =====================================================================
+        function startCountdown() {
+            let totalSeconds = (2 * 3600) + (45 * 60) + 19;
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 3 * 3600;
+                totalSeconds--;
+                const h = Math.floor(totalSeconds / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let colors = 'bg-slate-800 border-slate-700 text-white';
+            let icon = 'fa-circle-info text-belivers-blue';
+            if (type === 'success') {
+                colors = 'bg-belivers-card border-belivers-green text-white shadow-lg shadow-belivers-green/20';
+                icon = 'fa-circle-check text-belivers-green';
+            } else if (type === 'error') {
+                colors = 'bg-belivers-card border-red-500 text-white shadow-lg shadow-red-500/20';
+                icon = 'fa-triangle-exclamation text-red-400';
+            }
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border ${colors} text-xs sm:text-sm font-medium transition-all transform translate-y-0 opacity-100`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>

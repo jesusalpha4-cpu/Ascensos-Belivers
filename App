@@ -1,0 +1,293 @@
+const STORAGE_KEY = "ascensos_belivers_state_v1";
+
+const defaultState = {
+  activeCategory: "Mixto",
+  activeView: "cupos",
+  bannerDismissed: false,
+  cookieChoice: null,
+  slots: [],
+  reservations: [],
+  results: [
+    { jornada: "Pre-Temporada 1", category: "Mixto", teams: "Belivers FC vs Titanes", score: "3 - 2", status: "Finalizado" },
+    { jornada: "Pre-Temporada 1", category: "Femenino", teams: "Valquirias vs Estrellas", score: "2 - 1", status: "Finalizado" }
+  ],
+  transfers: [
+    { player: "Agente Libre #04", role: "Delantero / Mixto", note: "Disponible para próxima jornada" },
+    { player: "Agente Libre #11", role: "Mediocampo / Femenino", note: "Busca equipo confirmado" }
+  ],
+  appeals: []
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved ? { ...defaultState, ...saved } : structuredClone(defaultState);
+  } catch {
+    return structuredClone(defaultState);
+  }
+}
+
+let state = loadState();
+let pendingSlotId = null;
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.add("hidden"), 2800);
+}
+
+function render() {
+  document.getElementById("season-banner").classList.toggle("hidden", state.bannerDismissed);
+  document.getElementById("cookie-banner").classList.toggle("hidden", Boolean(state.cookieChoice));
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === state.activeView);
+  });
+  document.querySelectorAll(".view-section").forEach((sec) => {
+    sec.classList.toggle("active", sec.id === `view-${state.activeView}`);
+  });
+
+  document.querySelectorAll(".tab-btn").forEach((tab) => {
+    const isActive = tab.dataset.category === state.activeCategory;
+    tab.classList.toggle("active", isActive);
+    tab.setAttribute("aria-selected", String(isActive));
+  });
+
+  const openSlots = state.slots.filter((s) => s.spots > 0);
+  ["Mixto", "Femenino"].forEach((cat) => {
+    const count = openSlots.filter((s) => s.category === cat).length;
+    document.getElementById(`count-${cat}`).textContent = count;
+  });
+
+  document.getElementById("cupos-heading").textContent = `Cupos disponibles · ${state.activeCategory}`;
+  const filteredSlots = openSlots.filter((s) => s.category === state.activeCategory);
+  const slotsContainer = document.getElementById("slots-container");
+  const emptyState = document.getElementById("empty-state");
+
+  slotsContainer.innerHTML = "";
+  if (filteredSlots.length === 0) {
+    emptyState.classList.remove("hidden");
+  } else {
+    emptyState.classList.add("hidden");
+    filteredSlots.forEach((slot) => {
+      const card = document.createElement("article");
+      card.className = "slot-card";
+      card.innerHTML = `
+        <span class="eyebrow">${escapeHtml(slot.category)}</span>
+        <h3>${escapeHtml(slot.jornada)}</h3>
+        <p class="slot-meta">${escapeHtml(slot.schedule)}</p>
+        <div class="slot-footer">
+          <strong>${slot.spots} cupo(s) libre(s)</strong>
+          <button type="button" class="btn-solid" data-reserve-id="${slot.id}">Reservar</button>
+        </div>
+      `;
+      slotsContainer.appendChild(card);
+    });
+  }
+
+  const resultsBody = document.getElementById("results-body");
+  resultsBody.innerHTML = state.results
+    .map(
+      (r) => `
+      <tr>
+        <td>${escapeHtml(r.jornada)}</td>
+        <td>${escapeHtml(r.category)}</td>
+        <td>${escapeHtml(r.teams)}</td>
+        <td><strong>${escapeHtml(r.score)}</strong></td>
+        <td>${escapeHtml(r.status)}</td>
+      </tr>
+    `
+    )
+    .join("");
+
+  document.getElementById("transfers-list").innerHTML = state.transfers
+    .map(
+      (t) => `
+      <article class="card">
+        <h3>${escapeHtml(t.player)}</h3>
+        <p class="slot-meta">${escapeHtml(t.role)}</p>
+        <p>${escapeHtml(t.note)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  const appealsList = document.getElementById("appeals-list");
+  appealsList.innerHTML =
+    state.appeals.length === 0
+      ? `<p class="muted">No hay apelaciones registradas.</p>`
+      : state.appeals
+          .map(
+            (a) => `
+          <div class="card">
+            <strong>${escapeHtml(a.player)}</strong> · <span class="muted">En revisión</span>
+            <p>${escapeHtml(a.reason)}</p>
+          </div>
+        `
+          )
+          .join("");
+
+  const resList = document.getElementById("reservations-list");
+  resList.innerHTML =
+    state.reservations.length === 0
+      ? `<p class="muted">Aún no tienes cupos confirmados en esta sesión.</p>`
+      : state.reservations
+          .map(
+            (r) => `
+          <div class="card">
+            <strong>${escapeHtml(r.team)}</strong> (${escapeHtml(r.category)}) — ${escapeHtml(r.jornada)}
+            <p class="slot-meta">Capitán: ${escapeHtml(r.captain)} · Coordinación: ${escapeHtml(r.contact)}</p>
+          </div>
+        `
+          )
+          .join("");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.activeView = btn.dataset.view;
+    saveState();
+    render();
+  });
+});
+
+document.querySelectorAll(".tab-btn").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    state.activeCategory = tab.dataset.category;
+    saveState();
+    render();
+  });
+});
+
+document.getElementById("btn-dismiss-banner").addEventListener("click", () => {
+  state.bannerDismissed = true;
+  saveState();
+  render();
+});
+
+document.getElementById("btn-history").addEventListener("click", () => {
+  document.getElementById("history-modal").classList.remove("hidden");
+});
+document.getElementById("close-history").addEventListener("click", () => {
+  document.getElementById("history-modal").classList.add("hidden");
+});
+
+document.getElementById("btn-share").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast("Enlace copiado al portapapeles.");
+  } catch {
+    showToast("Copia la URL desde la barra del navegador.");
+  }
+});
+
+document.getElementById("btn-toggle-admin").addEventListener("click", () => {
+  document.getElementById("admin-panel").classList.toggle("hidden");
+});
+
+document.getElementById("create-slot-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const category = document.getElementById("slot-category").value;
+  const jornada = document.getElementById("slot-jornada").value.trim();
+  const schedule = document.getElementById("slot-schedule").value.trim();
+  const spots = Number(document.getElementById("slot-spots").value);
+  if (!jornada || !schedule || spots < 1) return;
+
+  state.slots.push({
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    category,
+    jornada,
+    schedule,
+    spots
+  });
+  state.activeCategory = category;
+  saveState();
+  e.target.reset();
+  showToast("Cupo publicado.");
+  render();
+});
+
+document.getElementById("slots-container").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-reserve-id]");
+  if (!btn) return;
+  const slot = state.slots.find((s) => s.id === btn.dataset.reserveId);
+  if (!slot || slot.spots <= 0) return;
+
+  pendingSlotId = slot.id;
+  document.getElementById("modal-slot-summary").textContent =
+    `${slot.category} · ${slot.jornada} (${slot.schedule}) — ${slot.spots} disponible(s)`;
+  document.getElementById("reserve-modal").classList.remove("hidden");
+});
+
+function closeReserveModal() {
+  pendingSlotId = null;
+  document.getElementById("reserve-modal").classList.add("hidden");
+  document.getElementById("reserve-form").reset();
+}
+
+document.getElementById("close-modal").addEventListener("click", closeReserveModal);
+document.getElementById("cancel-reserve").addEventListener("click", closeReserveModal);
+
+document.getElementById("reserve-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const slot = state.slots.find((s) => s.id === pendingSlotId);
+  if (!slot || slot.spots <= 0) return;
+
+  const team = document.getElementById("team-name").value.trim();
+  const captain = document.getElementById("captain-name").value.trim();
+  const contact = document.getElementById("contact-handle").value.trim();
+  if (!team || !captain || !contact) return;
+
+  slot.spots -= 1;
+  state.reservations.unshift({
+    team,
+    captain,
+    contact,
+    category: slot.category,
+    jornada: slot.jornada
+  });
+  saveState();
+  closeReserveModal();
+  showToast("Cupo confirmado. Grupo de coordinación listo.");
+  render();
+});
+
+document.getElementById("appeal-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const player = document.getElementById("appeal-player").value.trim();
+  const reason = document.getElementById("appeal-reason").value.trim();
+  if (!player || !reason) return;
+  state.appeals.unshift({ player, reason });
+  saveState();
+  e.target.reset();
+  showToast("Apelación registrada.");
+  render();
+});
+
+document.getElementById("btn-cookies-accept").addEventListener("click", () => {
+  state.cookieChoice = "all";
+  saveState();
+  render();
+});
+
+document.getElementById("btn-cookies-essential").addEventListener("click", () => {
+  state.cookieChoice = "essential";
+  saveState();
+  render();
+});
+
+render();

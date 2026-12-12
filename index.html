@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCENSOS BELIVERS · Cupos y Jornadas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="season-banner" class="season-banner">
+    <span><strong>Temporada 0 reiniciada</strong> · Prepárate para la Temporada 1. ¡Te esperamos!</span>
+    <div class="banner-actions">
+      <button type="button" id="btn-history" class="btn-ghost">Ver historial</button>
+      <button type="button" id="btn-dismiss-banner" class="btn-solid">Entendido</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">AB</div>
+      <div>
+        <div class="brand-title">ASCENSOS BELIVERS</div>
+        <div class="brand-sub">Plataforma Oficial de Cupos y Jornadas</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-view="cupos">Cupos</button>
+      <button type="button" class="nav-btn" data-view="resultados">Resultados</button>
+      <button type="button" class="nav-btn" data-view="fichajes">Fichajes</button>
+      <button type="button" class="nav-btn" data-view="sanciones">Baneados y apelaciones</button>
+      <button type="button" class="nav-btn" data-view="cuenta">Mi cuenta</button>
+    </nav>
+
+    <button type="button" id="btn-share" class="btn-outline">Compartir página</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">La próxima jornada empieza aquí</p>
+      <h1>Reserva tu cupo</h1>
+      <p class="hero-copy">
+        Inscribe a tu equipo en las próximas jornadas de ascensos. Al confirmar se abre el grupo de coordinación.
+      </p>
+
+      <div class="category-tabs" role="tablist" aria-label="Categorías de cupos">
+        <button type="button" class="tab-btn active" data-category="Mixto" role="tab" aria-selected="true">
+          Mixto <span id="count-Mixto" class="pill">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-category="Femenino" role="tab" aria-selected="false">
+          Femenino <span id="count-Femenino" class="pill">0</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="view-cupos" class="view-section active">
+      <div class="section-toolbar">
+        <h2 id="cupos-heading">Cupos disponibles · Mixto</h2>
+        <button type="button" id="btn-toggle-admin" class="btn-ghost">Modo organizador (abrir/cerrar cupos)</button>
+      </div>
+
+      <div id="admin-panel" class="admin-panel hidden">
+        <h3>Panel rápido de organizador</h3>
+        <form id="create-slot-form" class="grid-form">
+          <label>
+            Categoría
+            <select id="slot-category">
+              <option value="Mixto">Mixto</option>
+              <option value="Femenino">Femenino</option>
+            </select>
+          </label>
+          <label>
+            Jornada / Torneo
+            <input type="text" id="slot-jornada" placeholder="Ej. Jornada 1 · Temporada 1" required />
+          </label>
+          <label>
+            Fecha y hora
+            <input type="text" id="slot-schedule" placeholder="Ej. Sábado 19 Dic · 18:00 CST" required />
+          </label>
+          <label>
+            Cupos libres
+            <input type="number" id="slot-spots" min="1" max="32" value="4" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-solid">Publicar cupo</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="slots-container" class="cards-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">⏳</div>
+        <h3>No hay cupos abiertos en este momento. Vuelve pronto.</h3>
+        <p>Los cupos de la categoría seleccionada están cerrados o ya se completaron para esta jornada.</p>
+      </div>
+    </section>
+
+    <section id="view-resultados" class="view-section">
+      <h2>Resultados recientes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jornada</th>
+              <th>Categoría</th>
+              <th>Equipos</th>
+              <th>Marcador</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-fichajes" class="view-section">
+      <h2>Mercado de fichajes</h2>
+      <div id="transfers-list" class="cards-grid"></div>
+    </section>
+
+    <section id="view-sanciones" class="view-section">
+      <h2>Baneados y apelaciones</h2>
+      <form id="appeal-form" class="card form-card">
+        <h3>Enviar apelación</h3>
+        <div class="grid-form">
+          <label>
+            Equipo o jugador
+            <input type="text" id="appeal-player" placeholder="Nombre o ID" required />
+          </label>
+          <label>
+            Motivo de apelación
+            <input type="text" id="appeal-reason" placeholder="Describe tu caso brevemente" required />
+          </label>
+        </div>
+        <button type="submit" class="btn-solid">Registrar apelación</button>
+      </form>
+      <div id="appeals-list" class="stack-list"></div>
+    </section>
+
+    <section id="view-cuenta" class="view-section">
+      <h2>Mi cuenta · Reservas activas</h2>
+      <div id="reservations-list" class="stack-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal de reserva -->
+  <div id="reserve-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Confirmar reserva de cupo</h3>
+        <button type="button" id="close-modal" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <p id="modal-slot-summary" class="muted"></p>
+      <form id="reserve-form" class="stack-form">
+        <label>
+          Nombre del equipo
+          <input type="text" id="team-name" placeholder="Ej. Belivers United" required />
+        </label>
+        <label>
+          Capitán / Contacto
+          <input type="text" id="captain-name" placeholder="Tu nombre o tag" required />
+        </label>
+        <label>
+          Enlace o contacto de coordinación (Discord / WhatsApp)
+          <input type="text" id="contact-handle" placeholder="@usuario o enlace" required />
+        </label>
+        <div class="modal-footer">
+          <button type="button" id="cancel-reserve" class="btn-ghost">Cancelar</button>
+          <button type="submit" class="btn-solid">Confirmar y abrir coordinación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de historial de temporada -->
+  <div id="history-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Historial de Temporadas</h3>
+        <button type="button" id="close-history" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <ul class="history-list">
+        <li><strong>Temporada 0:</strong> Cerrada y reiniciada. Registros archivados para consulta.</li>
+        <li><strong>Temporada 1:</strong> Próxima apertura de jornadas y cupos oficiales.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>ASCENSOS BELIVERS</strong> · Todos los derechos reservados.
+      </div>
+      <div class="footer-links">
+        <a href="#aviso-legal" onclick="return false;">Aviso Legal</a>
+        <a href="#privacidad" onclick="return false;">Privacidad</a>
+        <a href="#cookies" onclick="return false;">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner">
+    <div>
+      <strong>Usamos cookies</strong>
+      <p>Usamos analítica básica para entender cómo se usa el sitio. Puedes aceptar o continuar solo con las cookies esenciales.</p>
+    </div>
+    <div class="banner-actions">
+      <button type="button" id="btn-cookies-essential" class="btn-ghost">Solo esenciales</button>
+      <button type="button" id="btn-cookies-accept" class="btn-solid">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
